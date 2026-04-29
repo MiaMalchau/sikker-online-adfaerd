@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sikker online adfærd</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+        <li><a href="#">Råd</a></li>
+        <li><a href="#">Informationer</a></li>
+        <li><a href="#">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!--scene 1: Landingpage-->
+    <section id="scene-landing">
+        <div class="hero-image"></div>
+        <div class="landing-content">
+            <h1>Sikker online adfærd</h1>
+            <p>Lær at beskytte din data online!</p>
+            <button id="btn-start">Tjek din sikkerhed</button>
+            <p class="tagline">Dine valg har konsekvenser. Vælg klogt!</p>
+        </div>
+    </section>
+
+    <!--scene 2: dilemma-->
+    <section id="scene-dilemma" class="hidden">
+        <div class="dilemma-header">
+            <h2>Vigtigheden af det rigtige valg af WiFi</h2>
+        </div>
+        <div class="dilemma-content">
+            <p>Forestil dig, du sidder på din skole og hurtigt skal online, men din mobildata driller</p>
+            <h3>Hvilket netværk vælger du?</h3>
+            <div class="choices">
+                <button id="btn-safe">IBA_Secure (Kræver login via UNI-login)</button>
+                <button id="btn-unsafe">Free_HighSpeed_WiFi (Forbind med kun ét klik)</button>
+            </div>
+            <p class="note">Bemærk: Din enhed husker dit valg til næste gang, du er i nærheden.</p>
+        </div>
+    </section>
+
+    <!--scene 3: Dårlig slutning-->
+    <section id="scene-bad" class="hidden">
+        <div class="bad-hero"></div>
+        <div class="bad-content">
+            <button class="learn-btn">Hvad lærte vi?</button>
+            <div class="learn-points">
+                <p>1. Ved at forbinde til Free_highSpeed_WiFi kan din data blive opsnappet af en hacker via et Mn-In-The-Middle angreb.</p>
+                <p>2. Hackeren har nu adgang til dine koder til både MitID, din studie-mail og dine private filer er ikke længere private.</p>
+                <p>3. Åbne netværk uden login er sjældent sikre. Brug altid skolens officielle netværk eller dit eget hotspot.</p>
+            </div>
+            <button id="btn-retry">Prøv igen - Tag et sikkert valg</button>
+        </div>
+    </section>
+
+    <!--scene 4: God beslutning-->
+    <section id="scene-good" class="hidden">
+        <div class="good-content">
+            <h2>Godt valg! Din data er 100% sikker.</h2>
+            <div class="good-info">
+                <div class="info-box">Ved at vælge 'IBA_Secure' sikkrede du dig en krypteret forbindelse.</div>
+                <div class="info-box">Selvom det krævede et login, er dine koder og personlige oplysninger nu beskytet.</div>
+            </div>
+            <h3>3 gode råd med på vejen</h3>
+            <ol> <!--ol = Ordered List (nummeret liste)-->
+                <li>Brug altid skolens officielle netværk til studieopgaver</li>
+                <li>Brug dit eget mobile hotspot, hvis du er i tvivl om sikkerheden</li>
+                <li>Husk at offentlige, åbne netværk uden kodeord ofte er usikre</li>
+            </ol>
+            <button id="btn-home">Gå tilbage til forsiden</button>
+        </div>
+    </section>
+
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>

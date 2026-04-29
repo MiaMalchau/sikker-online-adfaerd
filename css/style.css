@@ -1,0 +1,79 @@
+@charset "UTF-8";
+/*Partial filen er en underfil til style.css. Underscoren er nødvendig ellers opretter compileren css.map og .css files*/
+/*Variabler*/
+/*Mixin er måden at genbruge koder på. Man tager kode som bruges flere gange og samler dem ét sted*/
+/*@mixin responsive forkorter media queries samt gøre det nemmere*/
+/*Generel styling*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "segoe ui", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #F2F2F2;
+  color: #333;
+}
+
+.hidden {
+  display: none;
+}
+
+header {
+  background-color: #031727;
+  padding: 1em 2em;
+}
+header nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+header nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 2em;
+}
+header nav a:hover {
+  color: #badff8;
+}
+
+#scene-landing .hero-image {
+  background-image: url(../img/markus-winkler-KI6YCm93m2Y-unsplash.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 300px;
+  width: 100%;
+}
+#scene-landing .landing-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 2em;
+}
+#scene-landing .landing-content h1 {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+}
+#scene-landing .landing-content p {
+  margin-bottom: 0.5em;
+}
+#scene-landing .landing-content #btn-start {
+  background-color: #157603;
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 1.2em;
+  cursor: pointer;
+  border: none;
+}
+#scene-landing .landing-content .tagline {
+  margin-top: 1em;
+  font-style: italic;
+}
+
+/*når vi bruger @use hentes partial filen ind som module. *//*# sourceMappingURL=style.css.map */

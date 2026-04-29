@@ -1,0 +1,119 @@
+/*Partial filen er en underfil til style.css. Underscoren er nødvendig ellers opretter compileren css.map og .css files*/
+
+/*Variabler*/
+
+//Globale
+$primary-color: #031727; 
+$secondary-color: #157603;
+$accent-color: #badff8;
+$bg-color: #F2F2F2;  
+
+$primarytext-color: #333;
+$secondarytext-color: #fff;
+$font-family: 'segoe ui', Tahoma, Geneva, Verdana, sans-serif;
+
+
+/*Mixin er måden at genbruge koder på. Man tager kode som bruges flere gange og samler dem ét sted*/
+//Lokale (er kun brugebare inde i vores mixin)
+
+@mixin flex($justify: center, $align: center){
+display: flex; 
+justify-content: $justify;
+align-items: $align;
+}
+
+@mixin btn($bg-color: $primary-color, $bnt-padding: 0.8em 1em){
+background-color: $bg-color;
+padding:$bnt-padding;
+border-radius: 8px;
+color: #fff;
+text-decoration: none;
+text-align: center;
+}
+
+
+/*@mixin responsive forkorter media queries samt gøre det nemmere*/
+@mixin responsive($breakpoint){
+@if $breakpoint == mobile{
+@media (max-width: 768px){
+    @content
+}
+}
+}
+
+
+
+/*Generel styling*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: $font-family;
+    background-color: $bg-color;
+    color: $primarytext-color;
+}
+
+.hidden{
+    display: none;
+}
+
+
+header{
+    background-color: $primary-color;
+    padding: 1em 2em;
+
+
+nav{
+    @include flex(flex-end, center);
+    a{
+        color: $secondarytext-color;
+        text-decoration: none;
+        margin-left: 2em;
+
+        &:hover{
+            color: $accent-color;
+        }
+    }
+  }
+}
+
+#scene-landing{
+    .hero-image{
+        background-image: url(../img/markus-winkler-KI6YCm93m2Y-unsplash.jpg);
+        background-size: cover;
+        background-position: center;
+        height: 300px;
+        width: 100%;
+    }
+
+    .landing-content{
+        @include flex(center, center);
+        flex-direction: column;
+        text-align: center;
+        padding: 2em;
+
+        h1{
+            font-size: 2em;
+            margin-bottom: 0.5em;
+        }
+
+        p{
+            margin-bottom: 0.5em;
+        }
+
+        #btn-start{
+            @include btn($secondary-color);
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+        }
+
+        .tagline{
+            margin-top: 1em;
+            font-style: italic;
+        }
+    }
+}
