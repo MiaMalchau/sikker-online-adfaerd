@@ -1,4 +1,335 @@
 @use 'partial' as *; /*når vi bruger @use hentes partial filen ind som module. */
+/*as * gør at vi ikke behøver at skrive partial*/
+
+/*Generel styling*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: $font-family;
+    background-color: $bg-color;
+    color: $primarytext-color;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    main{
+        flex: 1;
+    }
+}
+
+.hidden{
+    display: none;
+}
 
 
+header{
+    background-color: $primary-color;
+    padding: 1em 2em;
+    min-height: 80px;
 
+
+nav{
+    @include flex(flex-end, center);
+
+    ul{
+        list-style: none;
+        @include flex(flex-end, center);
+        gap: 2em;
+    }
+    a{
+        color: $secondarytext-color;
+        text-decoration: none;
+        margin-left: 2em;
+
+        &:hover{
+            color: $accent-color;
+        }
+    }
+  }
+}
+
+#scene-landing{
+    .hero-image{
+        background-image: url(../img/markus-winkler-KI6YCm93m2Y-unsplash.jpg);
+        background-size: cover;
+        background-position: center 65%;
+        height: 400px;
+        width: 100%;
+    }
+
+    .landing-content{
+        @include flex(center, center);
+        flex-direction: column;
+        text-align: center;
+        padding: 2em;
+
+        h1{
+            font-size: 2em;
+            margin-bottom: 0.4em;
+            padding-bottom: 0.5em;
+            border-bottom: 1px solid #ccc;
+            width: 80%;
+        }
+
+        p{
+            margin-bottom: 5em
+        }
+
+        #btn-start{
+            @include btn($secondary-color);
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+
+            &:hover{
+                background-color: $primary-color;
+            }
+        }
+
+        .tagline{
+            margin-top: 1em;
+            font-style: italic;
+        }
+    }
+}
+
+#scene-dilemma{
+    .dilemma-header{
+        background-color: $primary-color;
+        color: $secondarytext-color;
+        text-align: center;
+        padding: 2em;
+
+        h2{
+            font-size: 1.8em;
+        }
+    }
+
+    .dilemma-content{
+        @include flex(center, center);
+        flex-direction: column;
+        text-align: center;
+        padding: 4em 2em;
+
+        p{
+            margin-bottom: 1em;
+        }
+
+        h3{
+            font-size: 1.4em;
+            margin-bottom: 2em;
+            margin-top: 2em
+        }
+
+        .choices{
+            @include flex($accent-color);
+            flex-direction: column;
+            gap: 1em;
+            margin-bottom: 1em;
+
+            button{
+                @include btn($accent-color);
+                color: $primarytext-color;
+                cursor: pointer;
+                border: none;
+                width: 400px;
+            }
+        }
+    
+
+    .note{
+        font-style: italic;
+        font-size: 0.9em;
+    }
+  }
+}
+
+#scene-bad{
+    .bad-hero{
+        background-image: url(../img/18005.jpg);
+        background-size: cover;
+        background-position: center;
+        height: 300px;
+        width: 100%;
+        position: relative;
+
+        .hacked-text{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: red;
+            font-size: 3em;
+            animation: blink 1s infinite;
+        }
+    }
+
+    .bad-content{
+        @include flex(center, center);
+        flex-direction: column;
+        text-align: center;
+        padding: 2em;
+
+        .learn-btn{
+           background-color: #c0392b;
+           color: $secondarytext-color;
+           border: none;
+           border-radius: 10px;
+           padding: 0.5em 1.5em;
+           font-size: 1em;
+           cursor: default;
+           pointer-events: none;
+           margin-bottom: 2em;
+        }
+
+        .learn-points{
+            @include flex(center, center);
+            flex-direction: column;
+            gap: 1em;
+            margin-bottom: 2em;
+        }
+
+        p{
+            background-color: $primary-color;
+            color: $secondarytext-color;
+            padding: 1em 2em;
+            width: 500px;
+        }
+
+        #btn-retry{
+        @include btn($secondary-color);
+        cursor: pointer;
+        border: none;
+        font-size: 1.2em;
+        padding: 1em 1em;
+        transition: background-color 0.3s ease;
+
+        &:hover{
+            background-color: $primary-color;
+        }
+      }
+    }
+}
+
+#scene-good{
+    .good-content{
+        @include flex(center, center);
+        flex-direction: column;
+        text-align: center;
+        padding: 4em 2em;
+    }
+
+    h2{
+        color: $secondary-color;
+        font-size: 1.8em;
+        margin-bottom: 1em;
+    }
+
+    .good-info{
+        @include flex(center, center);
+        gap: 2em;
+        margin-bottom: 2em;
+
+        .info-box{
+            background-color: $primary-color;
+            color: $secondarytext-color;
+            padding: 1.5em;
+            width: 250px;
+        }
+    }
+
+    h3{
+        font-size: 1.4em;
+        margin-bottom: 1em;
+    }
+
+    ol{
+        text-align: left;
+        margin-bottom: 2em;
+
+        li{
+            margin-bottom: 0.5em;
+        }
+    }
+
+    #btn-home{
+        @include btn($secondary-color);
+        cursor: pointer;
+        border: none;
+    }
+}
+
+@include responsive(mobile){
+    header nav{
+        ul{
+            @include flex(center, center);
+            gap: 1em;
+            padding: 0;
+            list-style: none;
+        }
+    }
+
+    #scene-landing{
+        .landing-content{
+            padding: 1em;
+
+            h1{
+                font-size: 1.5em;
+            }
+        }
+    }
+
+    #scene-dilemma{
+        .dilemma-content{
+            .choices{
+                button{
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    #scene-bad{
+        .bad-hero{
+            .hacked-text{
+                font-size: 1.8em;
+            }
+        }
+        .bad-content{
+            .learn-points{
+                p{
+                    width: 100%;}
+            }
+        }
+    }
+
+    #scene-good{
+        .good-content{
+            .good-info{
+                flex-direction: column;
+
+                .info-box{
+                    width: 100%;}
+            }
+        }
+    }
+}
+
+@keyframes blink{
+    0%{ opacity: 1;}
+    50%{opacity: 0;}
+    100%{opacity: 1;}
+}
+
+footer{
+    background-color: $primary-color;
+    color: $secondarytext-color;
+    text-align: center;
+    padding: 1em 2em;
+    margin-top: 2em;
+}

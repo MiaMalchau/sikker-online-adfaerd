@@ -3,6 +3,9 @@
 /*Variabler*/
 /*Mixin er måden at genbruge koder på. Man tager kode som bruges flere gange og samler dem ét sted*/
 /*@mixin responsive forkorter media queries samt gøre det nemmere*/
+/*når vi bruger @use hentes partial filen ind som module. */
+
+
 /*Generel styling*/
 * {
   margin: 0;
@@ -14,6 +17,12 @@ body {
   font-family: "segoe ui", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #F2F2F2;
   color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body main {
+  flex: 1;
 }
 
 .hidden {
@@ -23,11 +32,19 @@ body {
 header {
   background-color: #031727;
   padding: 1em 2em;
+  min-height: 80px;
 }
 header nav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+}
+header nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2em;
 }
 header nav a {
   color: #fff;
@@ -41,8 +58,8 @@ header nav a:hover {
 #scene-landing .hero-image {
   background-image: url(../img/markus-winkler-KI6YCm93m2Y-unsplash.jpg);
   background-size: cover;
-  background-position: center;
-  height: 300px;
+  background-position: center 65%;
+  height: 400px;
   width: 100%;
 }
 #scene-landing .landing-content {
@@ -55,10 +72,13 @@ header nav a:hover {
 }
 #scene-landing .landing-content h1 {
   font-size: 2em;
-  margin-bottom: 0.5em;
+  margin-bottom: 0.4em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid #ccc;
+  width: 80%;
 }
 #scene-landing .landing-content p {
-  margin-bottom: 0.5em;
+  margin-bottom: 5em;
 }
 #scene-landing .landing-content #btn-start {
   background-color: #157603;
@@ -70,10 +90,227 @@ header nav a:hover {
   font-size: 1.2em;
   cursor: pointer;
   border: none;
+  transition: background-color 0.3s ease;
+}
+#scene-landing .landing-content #btn-start:hover {
+  background-color: #031727;
 }
 #scene-landing .landing-content .tagline {
   margin-top: 1em;
   font-style: italic;
 }
 
-/*når vi bruger @use hentes partial filen ind som module. *//*# sourceMappingURL=style.css.map */
+#scene-dilemma .dilemma-header {
+  background-color: #031727;
+  color: #fff;
+  text-align: center;
+  padding: 2em;
+}
+#scene-dilemma .dilemma-header h2 {
+  font-size: 1.8em;
+}
+#scene-dilemma .dilemma-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 4em 2em;
+}
+#scene-dilemma .dilemma-content p {
+  margin-bottom: 1em;
+}
+#scene-dilemma .dilemma-content h3 {
+  font-size: 1.4em;
+  margin-bottom: 2em;
+  margin-top: 2em;
+}
+#scene-dilemma .dilemma-content .choices {
+  display: flex;
+  justify-content: #badff8;
+  align-items: center;
+  flex-direction: column;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+#scene-dilemma .dilemma-content .choices button {
+  background-color: #badff8;
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  color: #333;
+  cursor: pointer;
+  border: none;
+  width: 400px;
+}
+#scene-dilemma .dilemma-content .note {
+  font-style: italic;
+  font-size: 0.9em;
+}
+
+#scene-bad .bad-hero {
+  background-image: url(../img/18005.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 300px;
+  width: 100%;
+  position: relative;
+}
+#scene-bad .bad-hero .hacked-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: red;
+  font-size: 3em;
+  animation: blink 1s infinite;
+}
+#scene-bad .bad-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 2em;
+}
+#scene-bad .bad-content .learn-btn {
+  background-color: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5em 1.5em;
+  font-size: 1em;
+  cursor: default;
+  pointer-events: none;
+  margin-bottom: 2em;
+}
+#scene-bad .bad-content .learn-points {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 1em;
+  margin-bottom: 2em;
+}
+#scene-bad .bad-content p {
+  background-color: #031727;
+  color: #fff;
+  padding: 1em 2em;
+  width: 500px;
+}
+#scene-bad .bad-content #btn-retry {
+  background-color: #157603;
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  font-size: 1.2em;
+  padding: 1em 1em;
+  transition: background-color 0.3s ease;
+}
+#scene-bad .bad-content #btn-retry:hover {
+  background-color: #031727;
+}
+
+#scene-good .good-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 4em 2em;
+}
+#scene-good h2 {
+  color: #157603;
+  font-size: 1.8em;
+  margin-bottom: 1em;
+}
+#scene-good .good-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2em;
+  margin-bottom: 2em;
+}
+#scene-good .good-info .info-box {
+  background-color: #031727;
+  color: #fff;
+  padding: 1.5em;
+  width: 250px;
+}
+#scene-good h3 {
+  font-size: 1.4em;
+  margin-bottom: 1em;
+}
+#scene-good ol {
+  text-align: left;
+  margin-bottom: 2em;
+}
+#scene-good ol li {
+  margin-bottom: 0.5em;
+}
+#scene-good #btn-home {
+  background-color: #157603;
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  header nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    padding: 0;
+    list-style: none;
+  }
+  #scene-landing .landing-content {
+    padding: 1em;
+  }
+  #scene-landing .landing-content h1 {
+    font-size: 1.5em;
+  }
+  #scene-dilemma .dilemma-content .choices button {
+    width: 100%;
+  }
+  #scene-bad .bad-hero .hacked-text {
+    font-size: 1.8em;
+  }
+  #scene-bad .bad-content .learn-points p {
+    width: 100%;
+  }
+  #scene-good .good-content .good-info {
+    flex-direction: column;
+  }
+  #scene-good .good-content .good-info .info-box {
+    width: 100%;
+  }
+}
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+footer {
+  background-color: #031727;
+  color: #fff;
+  text-align: center;
+  padding: 1em 2em;
+  margin-top: 2em;
+}/*# sourceMappingURL=style.css.map */
